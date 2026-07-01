@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="greenCard" x1="86" y1="72" x2="194" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24dc72"/>
+      <stop offset=".5" stop-color="#147c45"/>
+      <stop offset="1" stop-color="#0f4b37"/>
+    </linearGradient>
+    <linearGradient id="orangeCard" x1="186" y1="86" x2="294" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f16436"/>
+      <stop offset=".52" stop-color="#bd4b2e"/>
+      <stop offset="1" stop-color="#6f2b23"/>
+    </linearGradient>
+    <linearGradient id="purpleCard" x1="286" y1="72" x2="394" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6"/>
+      <stop offset=".52" stop-color="#5f46bd"/>
+      <stop offset="1" stop-color="#34256d"/>
+    </linearGradient>
+    <filter id="cardShadow" x="0" y="0" width="480" height="300" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".3"/>
+    </filter>
+    <linearGradient id="topShade" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottomShade" x1="0" y1="42" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#000" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".58"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" rx="16" fill="#0d1214"/>
+  <circle cx="240" cy="150" r="142" fill="#1bd96a" opacity=".045"/>
+  <g filter="url(#cardShadow)">
+    <g transform="translate(86 78) rotate(-3 58 58)">
+      <rect width="116" height="116" rx="8" fill="url(#greenCard)" stroke="#fff" stroke-opacity=".1"/>
+      <rect width="116" height="116" rx="8" fill="url(#topShade)"/>
+      <rect width="116" height="116" rx="8" fill="url(#bottomShade)"/>
+      <rect x="80" y="13" width="26" height="26" rx="8" fill="#fff" opacity=".14"/>
+      <path d="m90 20 9 6-9 6V20Z" fill="#fff"/>
+      <rect x="14" y="78" width="62" height="8" rx="4" fill="#fff" opacity=".88"/>
+      <rect x="14" y="94" width="45" height="6" rx="3" fill="#fff" opacity=".5"/>
+    </g>
+    <g transform="translate(182 92)">
+      <rect width="116" height="116" rx="8" fill="url(#orangeCard)" stroke="#fff" stroke-opacity=".12"/>
+      <rect width="116" height="116" rx="8" fill="url(#topShade)"/>
+      <rect width="116" height="116" rx="8" fill="url(#bottomShade)"/>
+      <rect x="80" y="13" width="26" height="26" rx="8" fill="#fff" opacity=".14"/>
+      <path d="m90 20 9 6-9 6V20Z" fill="#fff"/>
+      <rect x="14" y="78" width="66" height="8" rx="4" fill="#fff" opacity=".9"/>
+      <rect x="14" y="94" width="50" height="6" rx="3" fill="#fff" opacity=".5"/>
+    </g>
+    <g transform="translate(278 78) rotate(3 58 58)">
+      <rect width="116" height="116" rx="8" fill="url(#purpleCard)" stroke="#fff" stroke-opacity=".1"/>
+      <rect width="116" height="116" rx="8" fill="url(#topShade)"/>
+      <rect width="116" height="116" rx="8" fill="url(#bottomShade)"/>
+      <rect x="80" y="13" width="26" height="26" rx="8" fill="#fff" opacity=".14"/>
+      <path d="m90 20 9 6-9 6V20Z" fill="#fff"/>
+      <rect x="14" y="78" width="58" height="8" rx="4" fill="#fff" opacity=".88"/>
+      <rect x="14" y="94" width="42" height="6" rx="3" fill="#fff" opacity=".49"/>
+    </g>
+  </g>
+</svg>

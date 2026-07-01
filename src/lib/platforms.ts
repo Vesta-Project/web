@@ -7,60 +7,7 @@ export interface PlatformInfo {
   label: string;
 }
 
-export function getPlatformInfo(): PlatformInfo {
-  if (typeof window === 'undefined') {
-    return { platform: 'unknown', arch: 'unknown', label: 'Unknown' };
-  }
-
-  const userAgent = window.navigator.userAgent.toLowerCase();
-  let platform: Platform = 'unknown';
-  let arch: Arch = 'x86_64';
-
-  if (userAgent.indexOf('win') !== -1 || userAgent.indexOf('windows') !== -1) {
-    platform = 'windows';
-  } else if (userAgent.indexOf('mac') !== -1 || userAgent.indexOf('darwin') !== -1) {
-    platform = 'macos';
-  } else if (userAgent.indexOf('linux') !== -1) {
-    platform = 'linux';
-  }
-
-  // Detect Architecture
-  if (
-    userAgent.indexOf('arm') !== -1 ||
-    userAgent.indexOf('aarch64') !== -1 ||
-    (platform === 'macos' && 'ontouchstart' in window) || // iPad/M-series detection hint
-    (platform === 'macos' && userAgent.indexOf('mac os x') !== -1 && !userAgent.includes('intel'))
-  ) {
-    arch = 'aarch64';
-  }
-
-  // Windows ARM detection (can be tricky via UA)
-  if (platform === 'windows' && (userAgent.includes('arm64') || userAgent.includes('aarch64'))) {
-    arch = 'aarch64';
-  }
-
-  // Modern User-Agent Client Hints API
-  // @ts-ignore
-  if (navigator.userAgentData) {
-    // @ts-ignore
-    const platformStr = navigator.userAgentData.platform.toLowerCase();
-    if (platformStr === 'windows') platform = 'windows';
-    else if (platformStr === 'macos') platform = 'macos';
-    else if (platformStr === 'linux') platform = 'linux';
-    
-    // Check architecture if bits are exposed
-    // @ts-ignore
-    if (navigator.userAgentData.architecture) {
-      // @ts-ignore
-      const archStr = navigator.userAgentData.architecture.toLowerCase();
-      if (archStr.includes('arm') || archStr.includes('aarch64')) {
-        arch = 'aarch64';
-      } else if (archStr.includes('x86')) {
-        arch = 'x86_64';
-      }
-    }
-  }
-
+function labelFor(platform: Platform, arch: Arch) {
   const labels: Record<Platform, string> = {
     windows: 'Windows',
     macos: 'macOS',
@@ -74,9 +21,61 @@ export function getPlatformInfo(): PlatformInfo {
     unknown: ''
   };
 
+  return `${labels[platform]} ${archLabels[arch]}`.trim();
+}
+
+function platformFrom(value: string, userAgent: string): Platform {
+  const platform = value.toLowerCase();
+  if (platform.includes('win') || userAgent.includes('windows')) return 'windows';
+  if (platform.includes('mac') || platform.includes('darwin') || userAgent.includes('mac os x')) return 'macos';
+  if (platform.includes('linux') || userAgent.includes('linux')) return 'linux';
+  return 'unknown';
+}
+
+function archFrom(value: string): Arch {
+  const arch = value.toLowerCase();
+  if (arch.includes('arm') || arch.includes('aarch64')) return 'aarch64';
+  if (arch.includes('x86') || arch.includes('x64') || arch.includes('amd64') || arch.includes('win64')) return 'x86_64';
+  return 'unknown';
+}
+
+export function getPlatformInfo(): PlatformInfo {
+  if (typeof window === 'undefined') {
+    return { platform: 'unknown', arch: 'unknown', label: 'Unknown' };
+  }
+
+  const userAgent = window.navigator.userAgent.toLowerCase();
+  const navPlatform = window.navigator.platform || '';
+  const platform = platformFrom(navPlatform, userAgent);
+  const arch = archFrom(`${userAgent} ${navPlatform}`);
+
   return {
     platform,
-    arch,
-    label: `${labels[platform]} ${archLabels[arch]}`.trim()
+    arch: arch === 'unknown' && platform !== 'unknown' ? 'x86_64' : arch,
+    label: labelFor(platform, arch === 'unknown' && platform !== 'unknown' ? 'x86_64' : arch)
   };
+}
+
+export async function detectPlatformInfo(): Promise<PlatformInfo> {
+  const fallback = getPlatformInfo();
+  const userAgentData = (navigator as Navigator & {
+    userAgentData?: {
+      platform?: string;
+      architecture?: string;
+      getHighEntropyValues?: (hints: string[]) => Promise<{ platform?: string; architecture?: string; bitness?: string }>;
+    };
+  }).userAgentData;
+
+  if (!userAgentData?.getHighEntropyValues) return fallback;
+
+  try {
+    const data = await userAgentData.getHighEntropyValues(['platform', 'architecture', 'bitness']);
+    const platform = platformFrom(data.platform || userAgentData.platform || '', navigator.userAgent.toLowerCase());
+    const arch = archFrom(`${data.architecture || ''} ${data.bitness || ''}`);
+    const resolvedPlatform = platform === 'unknown' ? fallback.platform : platform;
+    const resolvedArch = arch === 'unknown' ? fallback.arch : arch;
+    return { platform: resolvedPlatform, arch: resolvedArch, label: labelFor(resolvedPlatform, resolvedArch) };
+  } catch {
+    return fallback;
+  }
 }

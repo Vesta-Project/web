@@ -18,6 +18,18 @@ export const DiscordIcon = (props: ComponentProps<'svg'>) => (
   </svg>
 );
 
+export const XIcon = (props: ComponentProps<'svg'>) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M18.9 2h3.3l-7.2 8.2L23.5 22h-6.7l-5.2-6.8L5.6 22H2.3l7.7-8.8L1.8 2h6.9l4.7 6.2L18.9 2Zm-1.2 17.9h1.8L7.7 4H5.8l11.9 15.9Z" />
+  </svg>
+);
+
+export const YoutubeIcon = (props: ComponentProps<'svg'>) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+  </svg>
+);
+
 export const FeatureIcon = {
   Speed: (props: ComponentProps<'svg'>) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {...props}>
@@ -53,6 +65,12 @@ export const FeatureIcon = {
       <circle cx="7" cy="13" r="1" />
       <circle cx="12" cy="13" r="1" />
       <circle cx="17" cy="13" r="1" />
+    </svg>
+  ),
+  Stack: (props: ComponentProps<'svg'>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {...props}>
+      <rect x="5" y="5" width="10" height="10" rx="3" />
+      <rect x="9" y="9" width="10" height="10" rx="3" />
     </svg>
   ),
   Chevron: (props: ComponentProps<'svg'>) => (
@@ -98,6 +116,13 @@ export const FeatureIcon = {
       <line x1="12" y1="17" x2="12" y2="21" />
       <circle cx="6" cy="9" r="1" />
       <circle cx="6" cy="13" r="1" />
+    </svg>
+  ),
+  Crash: (props: ComponentProps<'svg'>) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {...props}>
+      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+      <path d="M12 8v5" />
+      <path d="M12 17h.01" />
     </svg>
   ),
 };

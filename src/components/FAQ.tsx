@@ -9,16 +9,16 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: 'Is Vesta Launcher safe to use?',
-    answer: 'Absolutely. Vesta is built on modern, secure Rust-based technologies. We do not store your credentials; we use official OAuth flows for Microsoft accounts.'
+    question: 'What account types does Vesta support?',
+    answer: 'Vesta supports Microsoft accounts through OAuth and a temporary Guest Mode for browsing the launcher without saving changes.'
   },
   {
-    question: 'Does it support Microsoft accounts?',
-    answer: 'Yes, Vesta provides full support for Microsoft authentication, ensuring you can play on official servers like Hypixel with ease.'
+    question: 'Can it handle modded instances?',
+    answer: 'Yes. Instances can keep separate mods, resource packs, shader packs, configs, saves, Java settings, memory limits, and optional modpack linkage.'
   },
   {
-    question: 'Where is my data stored?',
-    answer: 'Vesta prioritizes privacy. All launcher data, including profiles and instance configurations, is stored locally on your machine.'
+    question: 'Which modloaders and sources are represented?',
+    answer: 'The launcher docs and UI reference Fabric, Forge, NeoForge, Quilt, Modrinth, CurseForge, resource packs, shaders, datapacks, worlds, and launcher imports.'
   }
 ];
 
