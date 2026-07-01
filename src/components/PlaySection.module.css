@@ -33,6 +33,11 @@
 	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 	grid-template-rows: 1fr;
 	align-items: stretch;
+	min-height: 19rem;
+}
+
+.wide .copy {
+	justify-content: center;
 }
 
 .copy {
